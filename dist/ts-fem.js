@@ -832,7 +832,7 @@ function xi() {
     }
     return R;
   }
-  function ne(B) {
+  function ie(B) {
     const _ = /\bthis(\(|\.signatures\b)/;
     Object.keys(B).forEach((O) => {
       const R = B[O];
@@ -843,7 +843,7 @@ function xi() {
   function k(B, _) {
     if (u.createCount++, Object.keys(_).length === 0)
       throw new SyntaxError("No signatures provided");
-    u.warnAgainstDeprecatedThis && ne(_);
+    u.warnAgainstDeprecatedThis && ie(_);
     const O = [], R = [], H = {}, Y = [];
     let ue;
     for (ue in _) {
@@ -1277,7 +1277,7 @@ function dn(e, i) {
 function Ku(e, i) {
   return e.toFixed(i);
 }
-function Le(e, i) {
+function Oe(e, i) {
   var t = Wu(e, i);
   return i && typeof i == "object" && "truncate" in i && t.length > i.truncate ? t.substring(0, i.truncate - 3) + "..." : t;
 }
@@ -1299,7 +1299,7 @@ function Wu(e, i) {
       return e.format(i);
     if (e && e.toString(i) !== {}.toString())
       return e.toString(i);
-    var t = Object.keys(e).map((n) => mn(n) + ": " + Le(e[n], i));
+    var t = Object.keys(e).map((n) => mn(n) + ": " + Oe(e[n], i));
     return "{" + t.join(", ") + "}";
   }
   return String(e);
@@ -1326,7 +1326,7 @@ function zi(e, i) {
       r !== 0 && (t += ", "), t += zi(e[r], i);
     return t += "]", t;
   } else
-    return Le(e, i);
+    return Oe(e, i);
 }
 function ku(e) {
   return e && typeof e == "object" && typeof e.s == "number" && typeof e.n == "number" && typeof e.d == "number" || !1;
@@ -1415,7 +1415,7 @@ function vt(e, i, t) {
     throw new Error("Resizing to scalar is not supported");
   i.forEach(function(r) {
     if (!qe(r) || !ze(r) || r < 0)
-      throw new TypeError("Invalid size, must contain positive integers (size: " + Le(i) + ")");
+      throw new TypeError("Invalid size, must contain positive integers (size: " + Oe(i) + ")");
   }), (qe(e) || Re(e)) && (e = [e]);
   var n = t !== void 0 ? t : 0;
   return Ut(e, i, 0, n), e;
@@ -4615,9 +4615,9 @@ var Cs = "DenseMatrix", Fs = ["Matrix"], bs = /* @__PURE__ */ ee(Cs, Fs, (e) => 
   }, t.prototype.valueOf = function() {
     return this._data;
   }, t.prototype.format = function(s) {
-    return Le(this._data, s);
+    return Oe(this._data, s);
   }, t.prototype.toString = function() {
-    return Le(this._data);
+    return Oe(this._data);
   }, t.prototype.toJSON = function() {
     return {
       mathjs: "DenseMatrix",
@@ -5054,7 +5054,7 @@ var qs = "SparseMatrix", $s = ["typed", "equalScalar", "Matrix"], Ps = /* @__PUR
       throw new Error("Only two dimensions matrix are supported");
     y.forEach(function(A) {
       if (!qe(A) || !ze(A) || A < 0)
-        throw new TypeError("Invalid size, must contain positive integers (size: " + Le(y) + ")");
+        throw new TypeError("Invalid size, must contain positive integers (size: " + Oe(y) + ")");
     });
     var D = d ? this.clone() : this;
     return l(D, y[0], y[1], m);
@@ -5101,7 +5101,7 @@ var qs = "SparseMatrix", $s = ["typed", "equalScalar", "Matrix"], Ps = /* @__PUR
       throw new Error("Sparse matrices can only be reshaped in two dimensions");
     p.forEach(function(z) {
       if (!qe(z) || !ze(z) || z <= -2 || z === 0)
-        throw new TypeError("Invalid size, must contain positive integers or -1 (size: " + Le(p) + ")");
+        throw new TypeError("Invalid size, must contain positive integers or -1 (size: " + Oe(p) + ")");
     });
     var d = this._size[0] * this._size[1];
     p = en(p, d);
@@ -5148,8 +5148,8 @@ var qs = "SparseMatrix", $s = ["typed", "equalScalar", "Matrix"], Ps = /* @__PUR
   function v(p, m, d, y, D, A, E) {
     var w = [], F = [], b = [], C = t, S = 0;
     ar(p._datatype) && (C = i.find(t, [p._datatype, p._datatype]) || t, S = i.convert(0, p._datatype));
-    for (var M = function($, G, ne) {
-      $ = A($, G, ne), C($, S) || (w.push($), F.push(G));
+    for (var M = function($, G, ie) {
+      $ = A($, G, ie), C($, S) || (w.push($), F.push(G));
     }, N = y; N <= D; N++) {
       b.push(w.length);
       var I = p._ptr[N], T = p._ptr[N + 1];
@@ -5224,16 +5224,16 @@ var qs = "SparseMatrix", $s = ["typed", "equalScalar", "Matrix"], Ps = /* @__PUR
     return w;
   }
   return r.prototype.format = function(p) {
-    for (var m = this._size[0], d = this._size[1], y = this.density(), D = "Sparse Matrix [" + Le(m, p) + " x " + Le(d, p) + "] density: " + Le(y, p) + `
+    for (var m = this._size[0], d = this._size[1], y = this.density(), D = "Sparse Matrix [" + Oe(m, p) + " x " + Oe(d, p) + "] density: " + Oe(y, p) + `
 `, A = 0; A < d; A++)
       for (var E = this._ptr[A], w = this._ptr[A + 1], F = E; F < w; F++) {
         var b = this._index[F];
         D += `
-    (` + Le(b, p) + ", " + Le(A, p) + ") ==> " + (this._values ? Le(this._values[F], p) : "X");
+    (` + Oe(b, p) + ", " + Oe(A, p) + ") ==> " + (this._values ? Oe(this._values[F], p) : "X");
       }
     return D;
   }, r.prototype.toString = function() {
-    return Le(this.toArray());
+    return Oe(this.toArray());
   }, r.prototype.toJSON = function() {
     return {
       mathjs: "SparseMatrix",
@@ -6148,7 +6148,7 @@ var Zs = /* @__PURE__ */ ee(Rs, Us, (e) => {
       throw new Error("Cannot multiply Dense Matrix times Pattern only Matrix");
     var L = b[0], x = I[1], Z, q = n, z = r, V = a, K = 0;
     C && T && C === T && typeof C == "string" && (Z = C, q = i.find(n, [Z, Z]), z = i.find(r, [Z, Z]), V = i.find(a, [Z, Z]), K = i.convert(0, Z));
-    for (var P = [], $ = [], G = [], ne = w.createSparseMatrix({
+    for (var P = [], $ = [], G = [], ie = w.createSparseMatrix({
       values: P,
       index: $,
       ptr: G,
@@ -6166,7 +6166,7 @@ var Zs = /* @__PURE__ */ ee(Rs, Us, (e) => {
           X === oe && !V(j, K) && ($.push(J), P.push(j));
         }
     }
-    return G[x] = $.length, ne;
+    return G[x] = $.length, ie;
   }
   function y(E, w) {
     var F = E._values, b = E._index, C = E._ptr, S = E._datatype;
@@ -6176,10 +6176,10 @@ var Zs = /* @__PURE__ */ ee(Rs, Us, (e) => {
     S && N && S === N && typeof S == "string" && (q = S, z = i.find(n, [q, q]), V = i.find(r, [q, q]), K = i.find(a, [q, q]), P = i.convert(0, q));
     var $ = [], G = [];
     Z[0] = 0;
-    for (var ne = 0; ne < T; ne++) {
-      var k = M[ne];
+    for (var ie = 0; ie < T; ie++) {
+      var k = M[ie];
       if (!K(k, P))
-        for (var U = C[ne], Q = C[ne + 1], X = U; X < Q; X++) {
+        for (var U = C[ie], Q = C[ie + 1], X = U; X < Q; X++) {
           var J = b[X];
           G[J] ? $[J] = z($[J], V(k, F[X])) : (G[J] = !0, x.push(J), $[J] = V(k, F[X]));
         }
@@ -6208,19 +6208,19 @@ var Zs = /* @__PURE__ */ ee(Rs, Us, (e) => {
       ptr: $,
       size: [I, L],
       datatype: x
-    }), ne = [], k = [], U = 0; U < L; U++) {
+    }), ie = [], k = [], U = 0; U < L; U++) {
       $[U] = P.length;
       for (var Q = U + 1, X = 0; X < T; X++) {
         var J = M[X][U];
         if (!z(J, V))
           for (var oe = C[X], j = C[X + 1], fe = oe; fe < j; fe++) {
             var le = b[fe];
-            k[le] !== Q ? (k[le] = Q, P.push(le), ne[le] = q(J, F[fe])) : ne[le] = Z(ne[le], q(J, F[fe]));
+            k[le] !== Q ? (k[le] = Q, P.push(le), ie[le] = q(J, F[fe])) : ie[le] = Z(ie[le], q(J, F[fe]));
           }
       }
       for (var me = $[U], we = P.length, Ae = me; Ae < we; Ae++) {
         var he = P[Ae];
-        K[Ae] = ne[he];
+        K[Ae] = ie[he];
       }
     }
     return $[L] = P.length, G;
@@ -6234,20 +6234,20 @@ var Zs = /* @__PURE__ */ ee(Rs, Us, (e) => {
       ptr: $,
       size: [L, x],
       datatype: q
-    }), ne = Z ? [] : void 0, k = [], U, Q, X, J, oe, j, fe, le, me = 0; me < x; me++) {
+    }), ie = Z ? [] : void 0, k = [], U, Q, X, J, oe, j, fe, le, me = 0; me < x; me++) {
       $[me] = P.length;
       var we = me + 1;
       for (oe = I[me], j = I[me + 1], J = oe; J < j; J++)
         if (le = N[J], Z)
           for (Q = C[le], X = C[le + 1], U = Q; U < X; U++)
-            fe = b[U], k[fe] !== we ? (k[fe] = we, P.push(fe), ne[fe] = V(M[J], F[U])) : ne[fe] = z(ne[fe], V(M[J], F[U]));
+            fe = b[U], k[fe] !== we ? (k[fe] = we, P.push(fe), ie[fe] = V(M[J], F[U])) : ie[fe] = z(ie[fe], V(M[J], F[U]));
         else
           for (Q = C[le], X = C[le + 1], U = Q; U < X; U++)
             fe = b[U], k[fe] !== we && (k[fe] = we, P.push(fe));
       if (Z)
         for (var Ae = $[me], he = P.length, be = Ae; be < he; be++) {
           var Ee = P[be];
-          K[be] = ne[Ee];
+          K[be] = ie[Ee];
         }
     }
     return $[x] = P.length, G;
@@ -6957,7 +6957,7 @@ var kn = "transpose", zc = ["typed", "matrix"], Tc = /* @__PURE__ */ ee(kn, zc, 
         {
           var h = c[0], s = c[1];
           if (s === 0)
-            throw new RangeError("Cannot transpose a 2D matrix with no columns (size: " + Le(c) + ")");
+            throw new RangeError("Cannot transpose a 2D matrix with no columns (size: " + Oe(c) + ")");
           switch (u.storage()) {
             case "dense":
               f = r(u, h, s);
@@ -6969,7 +6969,7 @@ var kn = "transpose", zc = ["typed", "matrix"], Tc = /* @__PURE__ */ ee(kn, zc, 
         }
         break;
       default:
-        throw new RangeError("Matrix must be a vector or two dimensional (size: " + Le(c) + ")");
+        throw new RangeError("Matrix must be a vector or two dimensional (size: " + Oe(c) + ")");
     }
     return f;
   }
@@ -7195,10 +7195,10 @@ function zt(e) {
   return function(n, r, a) {
     var u = n.size();
     if (u.length !== 2)
-      throw new RangeError("Matrix must be two dimensional (size: " + Le(u) + ")");
+      throw new RangeError("Matrix must be two dimensional (size: " + Oe(u) + ")");
     var c = u[0], f = u[1];
     if (c !== f)
-      throw new RangeError("Matrix must be square (size: " + Le(u) + ")");
+      throw new RangeError("Matrix must be square (size: " + Oe(u) + ")");
     var h = [];
     if (_e(r)) {
       var s = r.size(), o = r._data;
@@ -8421,13 +8421,13 @@ P: ` + this.p;
     for (L = 0; L < d; L++)
       q[L] = L, z[L] = L;
     var V = function($, G) {
-      var ne = z[$], k = z[G];
-      q[ne] = G, q[k] = $, z[$] = k, z[G] = ne;
+      var ie = z[$], k = z[G];
+      q[ie] = G, q[k] = $, z[$] = k, z[G] = ie;
     }, K = function() {
       var $ = new v();
       x < d && (C.push(F.length), F.push(1), b.push(x)), I.push(M.length);
-      var G = w[x], ne = w[x + 1];
-      for (Z = G; Z < ne; Z++)
+      var G = w[x], ie = w[x + 1];
+      for (Z = G; Z < ie; Z++)
         L = E[Z], $.set(q[L], A[Z]);
       x > 0 && $.forEach(0, x - 1, function(X, J) {
         l._forEachRow(X, F, b, C, function(oe, j) {
@@ -8625,7 +8625,7 @@ var Ql = "csAmd", Xl = ["add", "multiply", "transpose"], Hl = /* @__PURE__ */ ee
     m = Math.min(g - 2, m);
     var d = r(s, o, v, g, m);
     Jl(d, f, null);
-    for (var y = d._index, D = d._ptr, A = D[g], E = [], w = [], F = 0, b = g + 1, C = 2 * (g + 1), S = 3 * (g + 1), M = 4 * (g + 1), N = 5 * (g + 1), I = 6 * (g + 1), T = 7 * (g + 1), L = E, x = a(g, D, w, F, S, L, C, T, b, I, M, N), Z = u(g, D, w, N, M, I, m, b, S, L, C), q = 0, z, V, K, P, $, G, ne, k, U, Q, X, J, oe, j, fe, le; Z < g; ) {
+    for (var y = d._index, D = d._ptr, A = D[g], E = [], w = [], F = 0, b = g + 1, C = 2 * (g + 1), S = 3 * (g + 1), M = 4 * (g + 1), N = 5 * (g + 1), I = 6 * (g + 1), T = 7 * (g + 1), L = E, x = a(g, D, w, F, S, L, C, T, b, I, M, N), Z = u(g, D, w, N, M, I, m, b, S, L, C), q = 0, z, V, K, P, $, G, ie, k, U, Q, X, J, oe, j, fe, le; Z < g; ) {
       for (K = -1; q < g && (K = w[S + q]) === -1; q++)
         ;
       w[C + K] !== -1 && (L[w[C + K]] = -1), w[S + q] = w[C + K];
@@ -8635,8 +8635,8 @@ var Ql = "csAmd", Xl = ["add", "multiply", "transpose"], Hl = /* @__PURE__ */ ee
       w[b + K] = -we;
       var he = D[K], be = me === 0 ? he : A, Ee = be;
       for (P = 1; P <= me + 1; P++) {
-        for (P > me ? (G = K, ne = he, k = w[F + K] - me) : (G = y[he++], ne = D[G], k = w[F + G]), $ = 1; $ <= k; $++)
-          z = y[ne++], !((U = w[b + z]) <= 0) && (Ae += U, w[b + z] = -U, y[Ee++] = z, w[C + z] !== -1 && (L[w[C + z]] = L[z]), L[z] !== -1 ? w[C + L[z]] = w[C + z] : w[S + w[N + z]] = w[C + z]);
+        for (P > me ? (G = K, ie = he, k = w[F + K] - me) : (G = y[he++], ie = D[G], k = w[F + G]), $ = 1; $ <= k; $++)
+          z = y[ie++], !((U = w[b + z]) <= 0) && (Ae += U, w[b + z] = -U, y[Ee++] = z, w[C + z] !== -1 && (L[w[C + z]] = L[z]), L[z] !== -1 ? w[C + L[z]] = w[C + z] : w[S + w[N + z]] = w[C + z]);
         G !== K && (D[G] = wr(K), w[I + G] = 0);
       }
       for (me !== 0 && (A = Ee), w[N + K] = Ae, D[K] = be, w[F + K] = Ee - be, w[M + K] = -2, x = c(x, p, w, I, g), Q = be; Q < Ee; Q++)
@@ -9090,17 +9090,17 @@ var Di = "lusolve", v0 = ["typed", "matrix", "lup", "slu", "usolve", "lsolve", "
             return Fe(s.valueOf()[0]);
           if (o[0] === 0)
             return 1;
-          throw new RangeError("Matrix must be square (size: " + Le(o) + ")");
+          throw new RangeError("Matrix must be square (size: " + Oe(o) + ")");
         case 2: {
           var l = o[0], v = o[1];
           if (l === v)
             return f(s.clone().valueOf(), l);
           if (v === 0)
             return 1;
-          throw new RangeError("Matrix must be square (size: " + Le(o) + ")");
+          throw new RangeError("Matrix must be square (size: " + Oe(o) + ")");
         }
         default:
-          throw new RangeError("Matrix must be two dimensional (size: " + Le(o) + ")");
+          throw new RangeError("Matrix must be two dimensional (size: " + Oe(o) + ")");
       }
     }
   });
@@ -9147,15 +9147,15 @@ var Di = "lusolve", v0 = ["typed", "matrix", "lup", "slu", "usolve", "lsolve", "
         case 1:
           if (v[0] === 1)
             return _e(l) ? t([n(1, l.valueOf()[0])]) : [n(1, l[0])];
-          throw new RangeError("Matrix must be square (size: " + Le(v) + ")");
+          throw new RangeError("Matrix must be square (size: " + Oe(v) + ")");
         case 2: {
           var g = v[0], p = v[1];
           if (g === p)
             return _e(l) ? t(s(l.valueOf(), g, p), l.storage()) : s(l, g, p);
-          throw new RangeError("Matrix must be square (size: " + Le(v) + ")");
+          throw new RangeError("Matrix must be square (size: " + Oe(v) + ")");
         }
         default:
-          throw new RangeError("Matrix must be two dimensional (size: " + Le(v) + ")");
+          throw new RangeError("Matrix must be two dimensional (size: " + Oe(v) + ")");
       }
     },
     any: function(l) {
@@ -9231,15 +9231,15 @@ function w0(e) {
     matrixFromColumns: E,
     dot: w
   } = e;
-  function F(P, $, G, ne) {
-    var k = arguments.length > 4 && arguments[4] !== void 0 ? arguments[4] : !0, U = b(P, $, G, ne, k);
-    C(P, $, G, ne, k, U);
+  function F(P, $, G, ie) {
+    var k = arguments.length > 4 && arguments[4] !== void 0 ? arguments[4] : !0, U = b(P, $, G, ie, k);
+    C(P, $, G, ie, k, U);
     var {
       values: Q,
       C: X
-    } = S(P, $, G, ne, k);
+    } = S(P, $, G, ie, k);
     if (k) {
-      var J = M(P, $, X, U, Q, G, ne);
+      var J = M(P, $, X, U, Q, G, ie);
       return {
         values: Q,
         eigenvectors: J
@@ -9249,8 +9249,8 @@ function w0(e) {
       values: Q
     };
   }
-  function b(P, $, G, ne, k) {
-    var U = ne === "BigNumber", Q = ne === "Complex", X = U ? h(0) : 0, J = U ? h(1) : Q ? y(1) : 1, oe = U ? h(1) : 1, j = U ? h(10) : 2, fe = a(j, j), le;
+  function b(P, $, G, ie, k) {
+    var U = ie === "BigNumber", Q = ie === "Complex", X = U ? h(0) : 0, J = U ? h(1) : Q ? y(1) : 1, oe = U ? h(1) : 1, j = U ? h(10) : 2, fe = a(j, j), le;
     k && (le = Array($).fill(J));
     for (var me = !1; !me; ) {
       me = !0;
@@ -9274,8 +9274,8 @@ function w0(e) {
     }
     return k ? s(le) : null;
   }
-  function C(P, $, G, ne, k, U) {
-    var Q = ne === "BigNumber", X = ne === "Complex", J = Q ? h(0) : X ? y(0) : 0;
+  function C(P, $, G, ie, k, U) {
+    var Q = ie === "BigNumber", X = ie === "Complex", J = Q ? h(0) : X ? y(0) : 0;
     Q && (G = h(G));
     for (var oe = 0; oe < $ - 2; oe++) {
       for (var j = 0, fe = J, le = oe + 1; le < $; le++) {
@@ -9311,8 +9311,8 @@ function w0(e) {
     }
     return U;
   }
-  function S(P, $, G, ne, k) {
-    var U = ne === "BigNumber", Q = ne === "Complex", X = U ? h(1) : Q ? y(1) : 1;
+  function S(P, $, G, ie, k) {
+    var U = ie === "BigNumber", Q = ie === "Complex", X = U ? h(1) : Q ? y(1) : 1;
     U && (G = h(G));
     for (var J = Fe(P), oe = [], j = $, fe = [], le = k ? s(Array($).fill(X)) : void 0, me = k ? s(Array(j).fill(X)) : void 0, we = 0; we <= 100; ) {
       we += 1;
@@ -9332,7 +9332,7 @@ function w0(e) {
       } else if (j === 2 || A(f(J[j - 2][j - 3]), G)) {
         we = 0;
         var B = N(J[j - 2][j - 2], J[j - 2][j - 1], J[j - 1][j - 2], J[j - 1][j - 1]);
-        oe.push(...B), k && (fe.unshift(I(J[j - 2][j - 2], J[j - 2][j - 1], J[j - 1][j - 2], J[j - 1][j - 1], B[0], B[1], G, ne)), T(me, $), le = r(le, me), j > 2 && (me = s(Array(j - 2).fill(X)))), j -= 2, J.pop(), J.pop();
+        oe.push(...B), k && (fe.unshift(I(J[j - 2][j - 2], J[j - 2][j - 1], J[j - 1][j - 2], J[j - 1][j - 1], B[0], B[1], G, ie)), T(me, $), le = r(le, me), j > 2 && (me = s(Array(j - 2).fill(X)))), j -= 2, J.pop(), J.pop();
         for (var _ = 0; _ < j; _++)
           J[_].pop(), J[_].pop();
       }
@@ -9349,7 +9349,7 @@ function w0(e) {
       C: R
     };
   }
-  function M(P, $, G, ne, k, U, Q) {
+  function M(P, $, G, ie, k, U, Q) {
     var X = v(G), J = r(X, P, G), oe = Q === "BigNumber", j = Q === "Complex", fe = oe ? h(0) : j ? y(0) : 0, le = oe ? h(1) : j ? y(1) : 1, me = [], we = [];
     for (var Ae of k) {
       var he = x(me, Ae, d);
@@ -9363,7 +9363,7 @@ function w0(e) {
           break;
         Y.push(ue);
       }
-      var te = r(v(ne), G);
+      var te = r(v(ie), G);
       Y = Y.map((ae) => r(te, ae)), be.push(...Y.map((ae) => ({
         value: R,
         vector: n(ae)
@@ -9372,29 +9372,29 @@ function w0(e) {
       B();
     return be;
   }
-  function N(P, $, G, ne) {
-    var k = i(P, ne), U = t(a(P, ne), a($, G)), Q = a(k, 0.5), X = a(c(t(a(k, k), a(4, U))), 0.5);
+  function N(P, $, G, ie) {
+    var k = i(P, ie), U = t(a(P, ie), a($, G)), Q = a(k, 0.5), X = a(c(t(a(k, k), a(4, U))), 0.5);
     return [i(Q, X), t(Q, X)];
   }
-  function I(P, $, G, ne, k, U, Q, X) {
+  function I(P, $, G, ie, k, U, Q, X) {
     var J = X === "BigNumber", oe = X === "Complex", j = J ? h(0) : oe ? y(0) : 0, fe = J ? h(1) : oe ? y(1) : 1;
     if (A(f(G), Q))
       return [[fe, j], [j, fe]];
     if (D(f(t(k, U)), Q))
-      return [[t(k, ne), t(U, ne)], [G, G]];
-    var le = t(P, k), me = t(ne, k);
+      return [[t(k, ie), t(U, ie)], [G, G]];
+    var le = t(P, k), me = t(ie, k);
     return A(f($), Q) && A(f(me), Q) ? [[le, fe], [G, j]] : [[$, j], [me, fe]];
   }
   function T(P, $) {
     for (var G = 0; G < P.length; G++)
       P[G].push(...Array($ - P[G].length).fill(0));
-    for (var ne = P.length; ne < $; ne++)
-      P.push(Array($).fill(0)), P[ne][ne] = 1;
+    for (var ie = P.length; ie < $; ie++)
+      P.push(Array($).fill(0)), P[ie][ie] = 1;
     return P;
   }
   function L(P, $) {
-    for (var G = [], ne = 0; ne < $; ne++)
-      G[ne] = Array($).fill(0);
+    for (var G = [], ie = 0; ie < $; ie++)
+      G[ie] = Array($).fill(0);
     var k = 0;
     for (var U of P) {
       for (var Q = U.length, X = 0; X < Q; X++)
@@ -9405,12 +9405,12 @@ function w0(e) {
     return G;
   }
   function x(P, $, G) {
-    for (var ne = 0; ne < P.length; ne++)
-      if (G(P[ne], $))
-        return ne;
+    for (var ie = 0; ie < P.length; ie++)
+      if (G(P[ie], $))
+        return ie;
     return -1;
   }
-  function Z(P, $, G, ne, k) {
+  function Z(P, $, G, ie, k) {
     for (var U = k === "BigNumber" ? h(1e3) : 1e3, Q, X = 0; X < 5; ++X) {
       Q = q($, G, k);
       try {
@@ -9425,7 +9425,7 @@ function w0(e) {
       return null;
     for (X = 0; ; ) {
       var J = p(P, Q);
-      if (A(V(z(Q, [J])), ne))
+      if (A(V(z(Q, [J])), ie))
         break;
       if (++X >= 10)
         return null;
@@ -9434,20 +9434,20 @@ function w0(e) {
     return Q;
   }
   function q(P, $, G) {
-    var ne = G === "BigNumber", k = G === "Complex", U = Array(P).fill(0).map((Q) => 2 * Math.random() - 1);
-    return ne && (U = U.map((Q) => h(Q))), k && (U = U.map((Q) => y(Q))), U = z(U, $), K(U, G);
+    var ie = G === "BigNumber", k = G === "Complex", U = Array(P).fill(0).map((Q) => 2 * Math.random() - 1);
+    return ie && (U = U.map((Q) => h(Q))), k && (U = U.map((Q) => y(Q))), U = z(U, $), K(U, G);
   }
   function z(P, $) {
     var G = o(P);
-    for (var ne of $)
-      ne = l(ne, G), P = t(P, r(u(w(ne, P), w(ne, ne)), ne));
+    for (var ie of $)
+      ie = l(ie, G), P = t(P, r(u(w(ie, P), w(ie, ie)), ie));
     return P;
   }
   function V(P) {
     return f(c(w(P, P)));
   }
   function K(P, $) {
-    var G = $ === "BigNumber", ne = $ === "Complex", k = G ? h(1) : ne ? y(1) : 1;
+    var G = $ === "BigNumber", ie = $ === "Complex", k = G ? h(1) : ie ? y(1) : 1;
     return r(u(k, V(P)), P);
   }
   return F;
@@ -9720,13 +9720,13 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
   function K(k, U, Q) {
     var X = k.toArray(), J = k.size();
     if (J.length !== 2 || J[0] !== J[1])
-      throw new RangeError("Matrix must be square (size: ".concat(Le(J), ")"));
+      throw new RangeError("Matrix must be square (size: ".concat(Oe(J), ")"));
     var oe = J[0];
     if ($(X, oe, U) && (G(X, oe), P(X, oe, U))) {
-      var j = ne(k, X, oe);
+      var j = ie(k, X, oe);
       return q(X, oe, U, j, Q);
     }
-    var fe = ne(k, X, oe);
+    var fe = ie(k, X, oe);
     return z(X, oe, U, fe, Q);
   }
   function P(k, U, Q) {
@@ -9748,7 +9748,7 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
       for (var X = 0; X < U; X++)
         k[Q][X] = T(k[Q][X]);
   }
-  function ne(k, U, Q) {
+  function ie(k, U, Q) {
     var X = k.datatype();
     if (X === "number" || X === "BigNumber" || X === "Complex")
       return X;
@@ -9872,7 +9872,7 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
 }), Mr = /* @__PURE__ */ Mc({
   matrix: ye,
   typed: ce
-}), Oe = /* @__PURE__ */ Tc({
+}), Le = /* @__PURE__ */ Tc({
   matrix: ye,
   typed: ce
 }), Ze = /* @__PURE__ */ qc({
@@ -9886,7 +9886,7 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
   typed: ce
 }), L0 = /* @__PURE__ */ Lc({
   conj: It,
-  transpose: Oe,
+  transpose: Le,
   typed: ce
 }), O0 = /* @__PURE__ */ lc({
   DenseMatrix: Qe,
@@ -9995,7 +9995,7 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
   config: je,
   matrix: ye,
   typed: ce
-}), ie = /* @__PURE__ */ Zf({
+}), ne = /* @__PURE__ */ Zf({
   addScalar: Fr,
   dot: xa,
   equalScalar: cr,
@@ -10009,9 +10009,9 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
   divideScalar: mr,
   larger: Zr,
   largerEq: Na,
-  multiply: ie,
+  multiply: ne,
   subtract: nr,
-  transpose: Oe,
+  transpose: Le,
   typed: ce
 }), De = /* @__PURE__ */ Nc({
   add: rr,
@@ -10030,7 +10030,7 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
   divideScalar: mr,
   isZero: Fa,
   matrix: ye,
-  multiply: ie,
+  multiply: ne,
   subtractScalar: xr,
   typed: ce,
   unaryMinus: tt
@@ -10073,7 +10073,7 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
   divideScalar: mr,
   identity: it,
   matrix: ye,
-  multiply: ie,
+  multiply: ne,
   typed: ce,
   unaryMinus: tt
 }), X0 = /* @__PURE__ */ Rl({
@@ -10097,7 +10097,7 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
   identity: it,
   inv: tr,
   matrix: ye,
-  multiply: ie,
+  multiply: ne,
   number: sn,
   typed: ce
 }), K0 = /* @__PURE__ */ p0({
@@ -10128,7 +10128,7 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
   larger: Zr,
   matrix: ye,
   matrixFromColumns: $0,
-  multiply: ie,
+  multiply: ne,
   multiplyScalar: br,
   number: sn,
   qr: P0,
@@ -10151,7 +10151,7 @@ var A0 = "eigs", E0 = ["config", "typed", "matrix", "addScalar", "equal", "subtr
   equalScalar: cr,
   larger: Zr,
   matrix: ye,
-  multiply: ie,
+  multiply: ne,
   pow: H0,
   smaller: at,
   sqrt: fn,
@@ -10276,7 +10276,7 @@ class k0 {
       const u = this.getTransformationMtrx(n);
       return {
         dofs: n,
-        values: ie(u, a).toArray()
+        values: ne(u, a).toArray()
       };
     } else if (this.bcs.size > 0) {
       const n = Array.from(this.bcs), r = this.getLocationArray(n), a = nr(r, this.domain.solver.neq), u = De(i.R, ve(a));
@@ -10424,7 +10424,7 @@ class eh extends j0 {
         u,
         ve([3, 4, 5], [3, 4, 5]),
         this.domain.getNode(this.nodes[1]).getTransformationMtrx(this.getNodeDofs(this.nodes[1]))
-      ), a = ie(a, u);
+      ), a = ne(a, u);
     }
     return a;
   }
@@ -10448,7 +10448,7 @@ class eh extends j0 {
         var g = [0, 1, 3, 4, 5], p = [2];
       else if (this.hinges[1])
         var g = [0, 1, 2, 3, 4], p = [5];
-      const m = v.subset(ve(g, g)), d = v.subset(ve(g, p)), y = v.subset(ve(p, p)), D = nr(m, ie(ie(d, tr(y)), Oe(d)));
+      const m = v.subset(ve(g, g)), d = v.subset(ve(g, p)), y = v.subset(ve(p, p)), D = nr(m, ne(ne(d, tr(y)), Le(d)));
       let A = Ze(6, 6);
       return A = De(A, ve(g, g), D), t ? {
         answer: A,
@@ -10488,16 +10488,16 @@ class eh extends j0 {
         2 * c / 15 + c * h / 6 + c * s / 12
       ]
     ]);
-    ie(o, f / (1 + h) / (1 + h));
+    ne(o, f / (1 + h) / (1 + h));
     const l = Math.min(Math.abs(o[1][1]), Math.abs(o[2][2])) / 1e3;
     if (o[0][0] = l, o[0][3] = -l, o[3][0] = -l, o[3][3] = l, this.hasHinges()) {
       const v = this.computeLocalStiffnessMtrx(!0), g = nt(v.a)[0], p = Ze(6, g);
       De(p, ve(v.a, pr(0, g)), it(g)), De(
         p,
         ve(v.b, pr(0, g)),
-        ie(ie(tr(v.kbb), Oe(v.kab)), -1)
+        ne(ne(tr(v.kbb), Le(v.kab)), -1)
       );
-      const m = ie(Oe(p), ie(o, p)), d = Ze(6, 6);
+      const m = ne(Le(p), ne(o, p)), d = Ze(6, 6);
       return De(v.a, ve(v.a, v.a), m), d;
     }
     return o;
@@ -10509,7 +10509,7 @@ class eh extends j0 {
   computeLocalMassMatrix(t = !1) {
     const n = this.computeGeo(), r = this.getMaterial(), a = this.getCS(), u = n.l, c = u * u;
     if (!this.diagonalMassMatrix)
-      return ie(
+      return ne(
         r.d * a.a * u / 420,
         ye([
           [140, 0, 0, 70, 0, 0],
@@ -10521,7 +10521,7 @@ class eh extends j0 {
         ])
       );
     const f = 1 / 78;
-    return ie(
+    return ne(
       r.d * a.a * u,
       ye([
         [1 / 2, 0, 0, 0, 0, 0],
@@ -10539,7 +10539,7 @@ class eh extends j0 {
   computeStiffness() {
     this.computeGeo();
     const t = this.computeLocalStiffnessMtrx(), n = this.computeT();
-    return ie(ie(Oe(n), t.answer), n);
+    return ne(ne(Le(n), t.answer), n);
   }
   /**
    * Evaluate element mass matrix in global c.s.
@@ -10547,7 +10547,7 @@ class eh extends j0 {
   computeMassMatrix() {
     this.computeGeo();
     const t = this.computeLocalMassMatrix(), n = this.computeT();
-    return ie(ie(Oe(n), t), n);
+    return ne(ne(Le(n), t), n);
   }
   /**
    * Evaluates initial stress matrix in global c.s.
@@ -10555,7 +10555,7 @@ class eh extends j0 {
    */
   computeInitialStressMatrix(t) {
     const n = this.computeLocalInitialStressMtrx(t), r = this.computeT();
-    return ie(ie(Oe(r), n), r);
+    return ne(ne(Le(r), n), r);
   }
   /**
    * Computes element end displacement vector (in element local c.s.)
@@ -10563,7 +10563,7 @@ class eh extends j0 {
    */
   computeEndDisplacement(t) {
     const n = this.computeT(), r = this.getLocationArray();
-    let a = ie(n, De(t.r, ve(r)));
+    let a = ne(n, De(t.r, ve(r)));
     if (this.hasHinges()) {
       const u = this.computeLocalStiffnessMtrx(!0);
       let c = Ze(6);
@@ -10572,12 +10572,12 @@ class eh extends j0 {
       this.hasHinges() && (a = De(
         a,
         ve(u.b),
-        ie(
+        ne(
           tr(u.kbb),
-          ie(
+          ne(
             rr(
               De(c, ve(u.b)),
-              Mr(ie(Oe(u.kab), De(a, ve(u.a))))
+              Mr(ne(Le(u.kab), De(a, ve(u.a))))
             ),
             -1
           )
@@ -10591,12 +10591,12 @@ class eh extends j0 {
    * @param lc load case reference
    */
   computeEndForces(t) {
-    const n = this.computeT(), r = this.getLocationArray(), a = ie(n, De(t.r, ve(r))), u = this.computeLocalStiffnessMtrx(!0);
-    let c = ie(u.answer, a), f = Ze(6);
+    const n = this.computeT(), r = this.getLocationArray(), a = ne(n, De(t.r, ve(r))), u = this.computeLocalStiffnessMtrx(!0);
+    let c = ne(u.answer, a), f = Ze(6);
     for (const h of t.getElementLoadsOnElement(this.label))
       f = rr(f, h.getLoadVectorForClampedBeam());
     if (this.hasHinges()) {
-      const h = ie(u.kab, tr(u.kbb));
+      const h = ne(u.kab, tr(u.kbb));
       if (u.b.length == 1) {
         const s = f.get(u.b);
         for (let o = 0; o < u.a.length; o++)
@@ -10604,7 +10604,7 @@ class eh extends j0 {
       } else {
         const s = nr(
           De(f, ve(u.a)),
-          ie(h, De(f, ve(u.b)))
+          ne(h, De(f, ve(u.b)))
         );
         c = rr(c, De(c, ve(u.a), s));
       }
@@ -10716,18 +10716,18 @@ class eh extends j0 {
    */
   computeEndDisplacementEigenMode(t, n) {
     const r = this.computeT(), a = this.getLocationArray();
-    let u = ie(r, De(t.eigenVectors[n], ve(a)));
+    let u = ne(r, De(t.eigenVectors[n], ve(a)));
     if (this.hasHinges()) {
       const c = this.computeLocalStiffnessMtrx(!0), f = Ze(6);
       this.hasHinges() && (u = De(
         u,
         ve(c.b),
-        ie(
+        ne(
           tr(c.kbb),
-          ie(
+          ne(
             rr(
               De(f, ve(c.b)),
-              Mr(ie(Oe(c.kab), De(u, ve(c.a))))
+              Mr(ne(Le(c.kab), De(u, ve(c.a))))
             ),
             -1
           )
@@ -10874,11 +10874,22 @@ class rh extends cn {
   change(t, n) {
     this.target = t.toString(), this.values = n;
   }
+  /**
+   * The load vector, in the axes the node's unknowns are in.
+   *
+   * The values are given in the global c.s. A node with a local c.s. (a rotated support) has its
+   * unknowns in that one, so the load is turned into it, f_n = T^T f_g - left as it is, a horizontal
+   * force would act along the rotated support and be taken by it whole.
+   */
   getLoadVector() {
     const t = this.domain.solver.getNodeDofIDs(this.target), n = Array();
-    for (const r of t)
-      r in this.values ? n.push(this.values[r]) : n.push(0);
-    return n;
+    for (const u of t)
+      u in this.values ? n.push(this.values[u]) : n.push(0);
+    const r = this.domain.getNode(this.target);
+    if (!r.hasLcs())
+      return n;
+    const a = r.getTransformationMtrx(t);
+    return ne(Le(a), n).toArray();
   }
   getLocationArray() {
     return this.domain.solver.getNodeLocationArray(this.target, this.domain.solver.getNodeDofIDs(this.target));
@@ -10957,18 +10968,18 @@ class th extends ut {
     if (t.hasHinges()) {
       const a = t.computeLocalStiffnessMtrx(!0), u = a.a, c = a.b, f = a.kab, h = a.kbb;
       let s = [0, 0, 0, 0, 0, 0];
-      const o = ie(f, tr(h));
+      const o = ne(f, tr(h));
       if (c.length == 1) {
         const l = r[c[0]];
         for (let v = 0; v < u.length; v++)
           s[u[v]] = r[u[v]] - o.get([v, 0]) * l;
-        return ie(ie(Oe(n), s), -1).toArray();
+        return ne(ne(Le(n), s), -1).toArray();
       } else {
-        const l = nr(De(r, ve(u)), ie(o, De(r, ve(c))));
-        return s = De(s, ve(u), l), ie(ie(Oe(n), s), -1).toArray();
+        const l = nr(De(r, ve(u)), ne(o, De(r, ve(c))));
+        return s = De(s, ve(u), l), ne(ne(Le(n), s), -1).toArray();
       }
     } else
-      return ie(ie(Oe(n), r), -1).toArray();
+      return ne(ne(Le(n), r), -1).toArray();
   }
   computeBeamDeflectionContrib(t) {
     const n = this.getLocalIntensities(), u = this.domain.elements.get(this.target).computeGeo().l, c = n.fx, f = n.fz, h = n.my, s = this.domain.getElement(this.target).getMaterial().e, o = this.domain.getElement(this.target).getCS().a, l = this.domain.getElement(this.target).getCS().iy, v = this.values[3], g = u - v, p = g / u * (v * (v - g) / u / u - 1) * f, m = v * g * g / u / u * f, d = -6 * v * g * h / (u * u * u), y = -g * (g - 2 * v) * h / (u * u), D = s * l, A = s * o, E = t * u;
@@ -11075,11 +11086,11 @@ const Ft = class Ft extends ut {
         rC2: w
       };
     }
-    const l = Pt(f, a.e, a.g, u.a, u.iy, u.k), v = Pt(h, a.e, a.g, u.a, u.iy, u.k), g = l.subset(ve([0, 1, 2], [3, 4, 5])), p = l.subset(ve([3, 4, 5], [3, 4, 5])), m = v.subset(ve([0, 1, 2], [0, 1, 2])), d = v.subset(ve([3, 4, 5], [0, 1, 2])), y = tr(rr(p, m)), D = ie(ie(y, m), s).valueOf().map((E) => -E), A = ie(ie(y, p), s).valueOf();
+    const l = Pt(f, a.e, a.g, u.a, u.iy, u.k), v = Pt(h, a.e, a.g, u.a, u.iy, u.k), g = l.subset(ve([0, 1, 2], [3, 4, 5])), p = l.subset(ve([3, 4, 5], [3, 4, 5])), m = v.subset(ve([0, 1, 2], [0, 1, 2])), d = v.subset(ve([3, 4, 5], [0, 1, 2])), y = tr(rr(p, m)), D = ne(ne(y, m), s).valueOf().map((E) => -E), A = ne(ne(y, p), s).valueOf();
     return { a: f, b: h, l: r, kacEnd: g, kbcStart: d, rC1: D, rC2: A };
   }
   getLoadVectorForClampedBeam() {
-    const { kacEnd: t, kbcStart: n, rC1: r, rC2: a } = this.getSegmentEndDisplacements(), u = ie(t, r).valueOf(), c = ie(n, a).valueOf();
+    const { kacEnd: t, kbcStart: n, rC1: r, rC2: a } = this.getSegmentEndDisplacements(), u = ne(t, r).valueOf(), c = ne(n, a).valueOf();
     return [u[0], u[1], u[2], c[0], c[1], c[2]];
   }
   getLocationArray() {
@@ -11090,18 +11101,18 @@ const Ft = class Ft extends ut {
     if (t.hasHinges()) {
       const a = t.computeLocalStiffnessMtrx(!0), u = a.a, c = a.b, f = a.kab, h = a.kbb;
       let s = [0, 0, 0, 0, 0, 0];
-      const o = ie(f, tr(h));
+      const o = ne(f, tr(h));
       if (c.length == 1) {
         const l = r[c[0]];
         for (let v = 0; v < u.length; v++)
           s[u[v]] = r[u[v]] - o.get([v, 0]) * l;
-        return ie(ie(Oe(n), s), -1).toArray();
+        return ne(ne(Le(n), s), -1).toArray();
       } else {
-        const l = nr(De(r, ve(u)), ie(o, De(r, ve(c))));
-        return s = De(s, ve(u), l), ie(ie(Oe(n), s), -1).toArray();
+        const l = nr(De(r, ve(u)), ne(o, De(r, ve(c))));
+        return s = De(s, ve(u), l), ne(ne(Le(n), s), -1).toArray();
       }
     } else
-      return ie(ie(Oe(n), r), -1).toArray();
+      return ne(ne(Le(n), r), -1).toArray();
   }
   // Deflection of the clamped-clamped primary structure (r_A=r_B=0), interpolated with
   // standard Hermite shape functions on each side of the imposed deformation point.
@@ -11190,21 +11201,21 @@ class nh extends ut {
     if (t.hasHinges()) {
       const a = t.computeLocalStiffnessMtrx(!0);
       let u = [0, 0, 0, 0, 0, 0];
-      const c = ie(a.kab, tr(a.kbb));
+      const c = ne(a.kab, tr(a.kbb));
       if (a.b.length == 1) {
         const f = r[a.b[0]];
         for (let h = 0; h < a.a.length; h++)
           u[a.a[h]] = r[a.a[h]] - c.get([h, 0]) * f;
-        return ie(ie(Oe(n), u), -1).toArray();
+        return ne(ne(Le(n), u), -1).toArray();
       } else {
         const f = nr(
           De(r, ve(a.a)),
-          ie(c, De(r, ve(a.b)))
+          ne(c, De(r, ve(a.b)))
         );
-        return u = De(u, ve(a.a), f), ie(ie(Oe(n), u), -1).toArray();
+        return u = De(u, ve(a.a), f), ne(ne(Le(n), u), -1).toArray();
       }
     } else
-      return ie(ie(Oe(n), r), -1).toArray();
+      return ne(ne(Le(n), r), -1).toArray();
   }
   computeBeamDeflectionContrib(t) {
     const n = this.getLocalIntensities(), r = this.domain.elements.get(this.target), u = r.computeGeo().l;
@@ -11362,21 +11373,21 @@ class sh extends ut {
     if (t.hasHinges()) {
       const a = t.computeLocalStiffnessMtrx(!0);
       let u = [0, 0, 0, 0, 0, 0];
-      const c = ie(a.kab, tr(a.kbb));
+      const c = ne(a.kab, tr(a.kbb));
       if (a.b.length == 1) {
         const f = r[a.b[0]];
         for (let h = 0; h < a.a.length; h++)
           u[a.a[h]] = r[a.a[h]] - c.get([h, 0]) * f;
-        return ie(ie(Oe(n), u), -1).toArray();
+        return ne(ne(Le(n), u), -1).toArray();
       } else {
         const f = nr(
           De(r, ve(a.a)),
-          ie(c, De(r, ve(a.b)))
+          ne(c, De(r, ve(a.b)))
         );
-        return u = De(u, ve(a.a), f), ie(ie(Oe(n), u), -1).toArray();
+        return u = De(u, ve(a.a), f), ne(ne(Le(n), u), -1).toArray();
       }
     } else
-      return ie(ie(Oe(n), r), -1).toArray();
+      return ne(ne(Le(n), r), -1).toArray();
   }
   computeBeamDeflectionContrib(t) {
     const n = this.domain.getElement(this.target), a = n.computeGeo().l, u = this.getLocalIntensities(), c = u.start.fz, f = u.end.fz, h = f - c;
@@ -11440,21 +11451,21 @@ class fh extends ut {
     if (t.hasHinges()) {
       const a = t.computeLocalStiffnessMtrx(!0);
       let u = [0, 0, 0, 0, 0, 0];
-      const c = ie(a.kab, tr(a.kbb));
+      const c = ne(a.kab, tr(a.kbb));
       if (a.b.length == 1) {
         const f = r[a.b[0]];
         for (let h = 0; h < a.a.length; h++)
           u[a.a[h]] = r[a.a[h]] - c.get([h, 0]) * f;
-        return ie(ie(Oe(n), u), -1).toArray();
+        return ne(ne(Le(n), u), -1).toArray();
       } else {
         const f = nr(
           De(r, ve(a.a)),
-          ie(c, De(r, ve(a.b)))
+          ne(c, De(r, ve(a.b)))
         );
-        return u = De(u, ve(a.a), f), ie(ie(Oe(n), u), -1).toArray();
+        return u = De(u, ve(a.a), f), ne(ne(Le(n), u), -1).toArray();
       }
     } else
-      return ie(ie(Oe(n), r), -1).toArray();
+      return ne(ne(Le(n), r), -1).toArray();
   }
   computeBeamDeflectionContrib(t) {
     return { u: 0, w: 0 };
@@ -11727,7 +11738,7 @@ class wh extends mh {
     if (this.neq === 0)
       return Ze(0);
     const t = pr(0, this.neq), n = pr(this.neq, this.neq + this.pneq), r = De(this.loadCases[i].r, ve(n));
-    return ie(De(this.k, ve(t, n)), r);
+    return ne(De(this.k, ve(t, n)), r);
   }
   /**
    * What the free block is actually solved against, for one load case.
@@ -11760,14 +11771,14 @@ class wh extends mh {
         let f = De(this.k, ve(t, t));
         typeof f == "number" && (f = ye([[f]]));
         const h = Mr(K0(f, c));
-        this.loadCases[u].r = De(this.loadCases[u].r, ve(pr(0, this.neq)), h), this.loadCases[u].R = De(ie(this.k, this.loadCases[u].r), ve(n)), this.loadCases[u].R = nr(
+        this.loadCases[u].r = De(this.loadCases[u].r, ve(pr(0, this.neq)), h), this.loadCases[u].R = De(ne(this.k, this.loadCases[u].r), ve(n)), this.loadCases[u].R = nr(
           this.loadCases[u].R,
           Mr(De(this.f, ve(n, [u])))
         ), this.loadCases[u].solved = !0;
       }
     else
       for (let u = 0; u < this.loadCases.length; u++)
-        this.loadCases[u].R = Mr(ie(this.k, this.loadCases[u].r)), this.loadCases[u].R = nr(
+        this.loadCases[u].R = Mr(ne(this.k, this.loadCases[u].r)), this.loadCases[u].R = nr(
           this.loadCases[u].R,
           Mr(De(this.f, ve(n, [u])))
         ), this.loadCases[u].solved = !0;
