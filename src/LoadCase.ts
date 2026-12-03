@@ -7,6 +7,7 @@ import { NodalLoad } from "./NodalLoad";
 import { NodalMass } from "./NodalMass";
 import { BeamMass } from "./BeamMass";
 import { PrescribedDisplacement } from "./PrescribedDisplacement";
+import { BeamConcentratedDeformation } from "./BeamConcentratedDeformation";
 import { BeamConcentratedLoad, DofID, LabelType } from ".";
 import { EnumDictionary } from ".";
 import { BeamTemperatureLoad } from "./BeamTemperatureLoad";
@@ -47,7 +48,9 @@ export class LoadCase {
   getElementLoadsOnElement(e: LabelType): Array<BeamElementLoad> {
     const ans = [];
     for (const l of this.elementLoadList) {
-      if (l.target == e) {
+      // Every result along an element - N, V, M, the deflection, the rotation, the end forces -
+      // asks for its loads here, so a load switched off leaves all of them at once.
+      if (l.target == e && l.active) {
         ans.push(l);
       }
     }
@@ -79,19 +82,28 @@ export class LoadCase {
     return ans;
   }
 
+  /** `from` and `to` are distances from the element's first node; left out, the load covers it all. */
   createBeamElementTrapezoidalEdgeLoad(
     elem: LabelType,
     startValues: [number, number],
     endValues: [number, number],
-    lcs: boolean
+    lcs: boolean,
+    from?: number,
+    to?: number
   ) {
-    const ans = new BeamElementTrapezoidalEdgeLoad(elem, this.domain, startValues, endValues, lcs);
+    const ans = new BeamElementTrapezoidalEdgeLoad(elem, this.domain, startValues, endValues, lcs, from, to);
     this.elementLoadList.push(ans);
     return ans;
   }
 
   createBeamConcentratedLoad(elem: LabelType, values: number[], lcs: boolean) {
     const ans = new BeamConcentratedLoad(elem, this.domain, values, lcs);
+    this.elementLoadList.push(ans);
+    return ans;
+  }
+
+  createBeamConcentratedDeformation(elem: LabelType, values: number[], lcs: boolean) {
+    const ans = new BeamConcentratedDeformation(elem, this.domain, values, lcs);
     this.elementLoadList.push(ans);
     return ans;
   }

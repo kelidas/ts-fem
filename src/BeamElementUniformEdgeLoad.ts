@@ -117,6 +117,9 @@ export class BeamElementUniformEdgeLoad extends BeamElementLoad {
     const u = (f.fx * x * (l - x)) / (2 * elem.getMaterial().e * elem.getCS().a);
     return { u: u, w: w };
   }
+  computeBeamMomentIntegral(x: number): number {
+    return (-this.getLocalIntensities().fz * x * x * x) / 6;
+  }
   computeBeamNContrib(x: number): number {
     const f = this.getLocalIntensities();
     return -f.fx * x;

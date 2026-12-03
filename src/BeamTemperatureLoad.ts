@@ -84,6 +84,10 @@ export class BeamTemperatureLoad extends BeamElementLoad {
     const u = 0.0;
     return { u: u, w: w };
   }
+  /** Held at both ends, a member warmed across its depth stays straight: its moment only undoes the curvature. */
+  computeBeamRotationContrib(_xl: number): number {
+    return 0.0;
+  }
   computeBeamNContrib(x: number): number {
     return 0.0;
   }

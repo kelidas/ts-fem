@@ -25,6 +25,7 @@ export * from "./NodalMass";
 export * from "./BeamMass";
 export * from "./BeamElementLoad";
 export * from "./BeamConcentratedLoad";
+export * from "./BeamConcentratedDeformation";
 export * from "./BeamElementUniformEdgeLoad";
 export * from "./BeamElementTrapezoidalEdgeLoad";
 export * from "./BeamTemperatureLoad";

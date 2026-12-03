@@ -193,6 +193,11 @@ export class BeamConcentratedLoad extends BeamElementLoad {
 
     return { u: u, w: w };
   }
+  computeBeamMomentIntegral(x: number): number {
+    const f = this.getLocalIntensities();
+    const a = this.values[3];
+    return x < a ? 0 : (-f.fz * (x - a) ** 2) / 2 - f.my * (x - a);
+  }
   computeBeamNContrib(x: number): number {
     const f = this.getLocalIntensities();
     const a = this.values[3];

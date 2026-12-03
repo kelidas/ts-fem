@@ -4,6 +4,8 @@ import { Domain } from "./Domain";
 import { LoadCase } from "./LoadCase";
 import { DofID, LabelType } from ".";
 import { Element } from "./Element";
+import { BeamElementLoad } from "./BeamElementLoad";
+import { rotationShape } from "./TimoshenkoShape";
 import type { Mode } from "./ModalSolver";
 
 /** 4-point Gauss-Legendre points and weights on [0, 1], as [xi, weight]. */
@@ -420,6 +422,25 @@ export class Beam2D extends Element {
     return fe;
   }
 
+  // Local deflection at normalized position xl in [0,1] from the end displacements, plus load contributions
+  private evalLocalDeflAt(rl: math.Matrix, xl: number, eloads: Array<BeamElementLoad>) {
+    const n = this.computeEndShapes(xl);
+    let w = n[0] * rl.get([1]) + n[1] * rl.get([2]) + n[2] * rl.get([4]) + n[3] * rl.get([5]);
+    let u = (1 - xl) * rl.get([0]) + xl * rl.get([3]);
+
+    for (const load of eloads) {
+      const c = load.computeBeamDeflectionContrib(xl);
+      w += c.w;
+      u += c.u;
+    }
+    return { u, w };
+  }
+
+  // Transforms a local (u,w) deflection pair to global c.s. using the element's cos/sin
+  private toGlobalDefl(u: number, w: number, c: number, s: number) {
+    return { u: u * c - w * s, w: w * c + u * s };
+  }
+
   /**
    * Computes nseg+1 values of local deflections
    * @param lc reference to load case
@@ -427,24 +448,14 @@ export class Beam2D extends Element {
    */
   computeLocalDefl(lc: LoadCase, nseg: number) {
     const rl = this.computeEndDisplacement(lc);
+    const eloads = lc.getElementLoadsOnElement(this.label);
+
     const u: number[] = [];
     const w: number[] = [];
-
-    const eloads = lc.getElementLoadsOnElement(this.label);
     for (let iseg = 0; iseg <= nseg; iseg++) {
-      const xl = iseg / nseg; // [0,1]
-      // components from end displacements
-      const n = this.computeEndShapes(xl);
-      let wl = n[0] * rl.get([1]) + n[1] * rl.get([2]) + n[2] * rl.get([4]) + n[3] * rl.get([5]);
-      let ul = (1 - xl) * rl.get([0]) + xl * rl.get([3]);
-      // add contributions of loads
-      for (const load of eloads) {
-        const c = load.computeBeamDeflectionContrib(xl);
-        wl += c.w;
-        ul += c.u;
-      }
-      u.push(ul);
-      w.push(wl);
+      const d = this.evalLocalDeflAt(rl, iseg / nseg, eloads);
+      u.push(d.u);
+      w.push(d.w);
     }
     return { u: u, w: w };
   }
@@ -462,10 +473,93 @@ export class Beam2D extends Element {
     const ug = [];
     const wg = [];
     for (let i = 0; i <= nseg; i++) {
-      ug.push(ld.u[i] * c - ld.w[i] * s);
-      wg.push(ld.w[i] * c + ld.u[i] * s);
+      const g = this.toGlobalDefl(ld.u[i], ld.w[i], c, s);
+      ug.push(g.u);
+      wg.push(g.w);
     }
     return { u: ug, w: wg };
+  }
+
+  /**
+   * Computes local deflection at a single point along the element
+   * @param lc reference to load case
+   * @param x distance from element start (in local c.s.)
+   */
+  computeLocalDeflAt(lc: LoadCase, x: number) {
+    const rl = this.computeEndDisplacement(lc);
+    const geo = this.computeGeo();
+    const l = geo.l;
+    const eloads = lc.getElementLoadsOnElement(this.label);
+    return this.evalLocalDeflAt(rl, x / l, eloads);
+  }
+
+  /**
+   * The rotation of the cross section at a normalized position: what the end displacements bring,
+   * and what each load adds to the beam held at both ends.
+   */
+  private evalLocalRotationAt(rl: math.Matrix, l: number, xl: number, eloads: Array<BeamElementLoad>) {
+    const n = rotationShape(xl, l, this.computeShearFactor());
+    let phi = n[0] * rl.get([1]) + n[1] * rl.get([2]) + n[2] * rl.get([4]) + n[3] * rl.get([5]);
+
+    for (const load of eloads) {
+      phi += load.computeBeamRotationContrib(xl);
+    }
+
+    return phi;
+  }
+
+  /**
+   * Computes the rotation of the cross section at a single point along the element
+   *
+   * In the convention of the end displacement vector: asked at either end, this returns the nodal
+   * rotation the solver found there. It is minus the slope of the deflection curve only where the
+   * member does not deform in shear.
+   *
+   * A rotation about y is the same number in the element's axes and in the global ones - turning
+   * the plane does not turn the section within it - so there is no global counterpart to this.
+   *
+   * @param lc reference to load case
+   * @param x distance from element start (in local c.s.)
+   */
+  computeLocalRotationAt(lc: LoadCase, x: number): number {
+    const rl = this.computeEndDisplacement(lc);
+    const geo = this.computeGeo();
+    const l = geo.l;
+    const eloads = lc.getElementLoadsOnElement(this.label);
+
+    return this.evalLocalRotationAt(rl, l, x / l, eloads);
+  }
+
+  /**
+   * Computes nseg+1 values of the cross section rotation
+   * @param lc reference to load case
+   * @param nseg rotation will be evaluated in nseg+1 points generated along the element
+   */
+  computeLocalRotation(lc: LoadCase, nseg: number): number[] {
+    const rl = this.computeEndDisplacement(lc);
+    const geo = this.computeGeo();
+    const l = geo.l;
+    const eloads = lc.getElementLoadsOnElement(this.label);
+
+    const phi: number[] = [];
+    for (let iseg = 0; iseg <= nseg; iseg++) {
+      phi.push(this.evalLocalRotationAt(rl, l, iseg / nseg, eloads));
+    }
+
+    return phi;
+  }
+
+  /**
+   * Computes global deflection at a single point along the element
+   * @param lc reference to load case
+   * @param x distance from element start (in local c.s.)
+   */
+  computeGlobalDeflAt(lc: LoadCase, x: number) {
+    const ld = this.computeLocalDeflAt(lc, x);
+    const geo = this.computeGeo();
+    const c: number = geo.dx / geo.l;
+    const s: number = geo.dz / geo.l;
+    return this.toGlobalDefl(ld.u, ld.w, c, s);
   }
 
   /**
