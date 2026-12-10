@@ -27,7 +27,10 @@
         "unicorn/no-array-sort": "off",
         "vitest/valid-title": "off",
         "vitest/no-conditional-expect": "off",
-        "vitest/expect-expect": ["error", { "assertFunctionNames": ["expect", "expectRelative"] }]
+        "vitest/expect-expect": [
+          "error",
+          { "assertFunctionNames": ["expect", "expectRelative", "expectAgreement", "expectClose"] }
+        ]
       }
     },
     {
